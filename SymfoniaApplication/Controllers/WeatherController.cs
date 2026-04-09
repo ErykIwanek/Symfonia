@@ -1,5 +1,9 @@
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using SymfoniaApplication.Services;
+using SymfoniaApplication.Application.Commands.DeleteWeatherRecord;
+using SymfoniaApplication.Application.Commands.FetchWeather;
+using SymfoniaApplication.Application.Queries.GetHistory;
+using SymfoniaApplication.Application.Queries.GetStats;
 
 namespace SymfoniaApplication.Controllers;
 
@@ -7,11 +11,11 @@ namespace SymfoniaApplication.Controllers;
 [Route("api/weather")]
 public class WeatherController : ControllerBase
 {
-    private readonly IWeatherService _weatherService;
+    private readonly IMediator _mediator;
 
-    public WeatherController(IWeatherService weatherService)
+    public WeatherController(IMediator mediator)
     {
-        _weatherService = weatherService;
+        _mediator = mediator;
     }
 
     /// <summary>Fetches current weather for a city from Open-Meteo and stores the result.</summary>
@@ -21,18 +25,17 @@ public class WeatherController : ControllerBase
         if (string.IsNullOrWhiteSpace(city))
             return BadRequest(new { error = "City name is required." });
 
-        var result = await _weatherService.FetchAndStoreAsync(city);
-        if (result is null)
-            return NotFound(new { error = $"City '{city}' not found or weather data is unavailable." });
-
-        return Ok(result);
+        var result = await _mediator.Send(new FetchWeatherCommand(city));
+        return result is null
+            ? NotFound(new { error = $"City '{city}' not found or weather data is unavailable." })
+            : Ok(result);
     }
 
     /// <summary>Returns stored weather history, optionally filtered by city name.</summary>
     [HttpGet("history")]
     public async Task<IActionResult> GetHistory([FromQuery] string? city = null)
     {
-        var history = await _weatherService.GetHistoryAsync(city);
+        var history = await _mediator.Send(new GetHistoryQuery(city));
         return Ok(history);
     }
 
@@ -40,7 +43,7 @@ public class WeatherController : ControllerBase
     [HttpDelete("history/{id:int}")]
     public async Task<IActionResult> DeleteRecord(int id)
     {
-        var deleted = await _weatherService.DeleteRecordAsync(id);
+        var deleted = await _mediator.Send(new DeleteWeatherRecordCommand(id));
         return deleted ? NoContent() : NotFound(new { error = $"Record {id} not found." });
     }
 
@@ -48,10 +51,9 @@ public class WeatherController : ControllerBase
     [HttpGet("stats")]
     public async Task<IActionResult> GetStats()
     {
-        var stats = await _weatherService.GetStatsAsync();
-        if (stats is null)
-            return Ok(new { message = "No data available yet. Search for some cities first!" });
-
-        return Ok(stats);
+        var stats = await _mediator.Send(new GetStatsQuery());
+        return stats is null
+            ? Ok(new { message = "No data available yet. Search for some cities first!" })
+            : Ok(stats);
     }
 }

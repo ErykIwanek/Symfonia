@@ -1,4 +1,4 @@
-namespace SymfoniaApplication.Models.Dtos;
+namespace SymfoniaApplication.Application.DTOs;
 
 public record ForecastDayDto(
     DateOnly Date,

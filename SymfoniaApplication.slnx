@@ -1,3 +1,7 @@
 <Solution>
+  <Project Path="SymfoniaApplication.Application/SymfoniaApplication.Application.csproj" />
+  <Project Path="SymfoniaApplication.Domain/SymfoniaApplication.Domain.csproj" />
+  <Project Path="SymfoniaApplication.Infrastructure/SymfoniaApplication.Infrastructure.csproj" />
+  <Project Path="SymfoniaApplication.Tests/SymfoniaApplication.Tests.csproj" />
   <Project Path="SymfoniaApplication/SymfoniaApplication.csproj" />
 </Solution>

@@ -1,4 +1,4 @@
-namespace SymfoniaApplication.Services;
+namespace SymfoniaApplication.Application.Interfaces;
 
 public interface IGeocodingService
 {

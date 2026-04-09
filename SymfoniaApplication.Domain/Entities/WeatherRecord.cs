@@ -1,4 +1,4 @@
-namespace SymfoniaApplication.Models;
+namespace SymfoniaApplication.Domain.Entities;
 
 public class WeatherRecord
 {

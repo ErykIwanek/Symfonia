@@ -1,15 +1,24 @@
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using SymfoniaApplication.Application.Interfaces;
+using SymfoniaApplication.Infrastructure.Options;
 
-namespace SymfoniaApplication.Services;
+namespace SymfoniaApplication.Infrastructure.Services;
 
 public class GeocodingService : IGeocodingService
 {
     private readonly HttpClient _httpClient;
+    private readonly OpenMeteoOptions _options;
     private readonly ILogger<GeocodingService> _logger;
 
-    public GeocodingService(HttpClient httpClient, ILogger<GeocodingService> logger)
+    public GeocodingService(
+        HttpClient httpClient,
+        IOptions<OpenMeteoOptions> options,
+        ILogger<GeocodingService> logger)
     {
         _httpClient = httpClient;
+        _options = options.Value;
         _logger = logger;
     }
 
@@ -17,7 +26,7 @@ public class GeocodingService : IGeocodingService
     {
         try
         {
-            var url = $"https://geocoding-api.open-meteo.com/v1/search?name={Uri.EscapeDataString(city)}&count=1&language=en&format=json";
+            var url = $"{_options.GeocodingBaseUrl}?name={Uri.EscapeDataString(city)}&count=1&language=en&format=json";
             var response = await _httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
 
@@ -31,8 +40,7 @@ public class GeocodingService : IGeocodingService
                 first.GetProperty("name").GetString()!,
                 first.GetProperty("country").GetString()!,
                 first.GetProperty("latitude").GetDouble(),
-                first.GetProperty("longitude").GetDouble()
-            );
+                first.GetProperty("longitude").GetDouble());
         }
         catch (Exception ex)
         {

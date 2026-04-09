@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using SymfoniaApplication.Models;
+using SymfoniaApplication.Domain.Entities;
 
-namespace SymfoniaApplication.Data;
+namespace SymfoniaApplication.Infrastructure.Data;
 
 public class WeatherDbContext : DbContext
 {
