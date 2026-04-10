@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using SymfoniaApplication.Application.Commands.FetchWeather;
 using SymfoniaApplication.Application.Interfaces;
@@ -19,8 +18,7 @@ public class FetchWeatherCommandHandlerTests
         _handler = new FetchWeatherCommandHandler(
             _geocodingMock.Object,
             _fetchMock.Object,
-            _repoMock.Object,
-            NullLogger<FetchWeatherCommandHandler>.Instance);
+            _repoMock.Object);
     }
 
     [Fact]

@@ -1,5 +1,5 @@
 Aplikacja Weather Weaver
-Prosta aplikacja do sprawdzania pogody w czasie rzeczywistym zbudowana w **.NET 10**. Korzysta z darmowego [Open-Meteo API](https://open-meteo.com/).
+Prosta aplikacja do sprawdzania pogody w czasie rzeczywistym zbudowana w .NET10. Korzysta z darmowego [Open-Meteo API](https://open-meteo.com/).
 
 
 
@@ -28,9 +28,11 @@ cd SymfoniaApplication
 dotnet run
 4. Otworzenie aplikacji
 
-Po uruchomieniu w terminalu pojawi się adres, np.:
-http://localhost:7236
-Aplikacja uruchomi się automatycznie.
+Po uruchomieniu aplikacji frontend powinien otworzyć się automatycznie w przeglądarce.
 
-Jeśli adres w terminalu jest inny niż ten w pliku Program.cs - należy je podmienić.
+
+
+Jeśli tak się nie stanie, w terminalu pojawi się adres (np. http://localhost:7236) — należy go podmienić w pliku Program.cs lub wkleić w przeglądarkę.
+
+
 

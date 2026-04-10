@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text.Json;
-using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using SymfoniaApplication.Application.Interfaces;
 using SymfoniaApplication.Infrastructure.Options;
@@ -11,16 +10,13 @@ public class WeatherFetchService : IWeatherFetchService
 {
     private readonly HttpClient _httpClient;
     private readonly OpenMeteoOptions _options;
-    private readonly ILogger<WeatherFetchService> _logger;
 
     public WeatherFetchService(
         HttpClient httpClient,
-        IOptions<OpenMeteoOptions> options,
-        ILogger<WeatherFetchService> logger)
+        IOptions<OpenMeteoOptions> options)
     {
         _httpClient = httpClient;
         _options = options.Value;
-        _logger = logger;
     }
 
     public async Task<WeatherFetchResult?> FetchCurrentAndForecastAsync(double latitude, double longitude)
@@ -65,9 +61,8 @@ public class WeatherFetchService : IWeatherFetchService
                 current.GetProperty("weather_code").GetInt32(),
                 forecast);
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            _logger.LogError(ex, "Weather fetch failed for coordinates: {Lat}, {Lon}", latitude, longitude);
             return null;
         }
     }

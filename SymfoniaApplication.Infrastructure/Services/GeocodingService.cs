@@ -1,5 +1,4 @@
 using System.Text.Json;
-using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using SymfoniaApplication.Application.Interfaces;
 using SymfoniaApplication.Infrastructure.Options;
@@ -10,16 +9,13 @@ public class GeocodingService : IGeocodingService
 {
     private readonly HttpClient _httpClient;
     private readonly OpenMeteoOptions _options;
-    private readonly ILogger<GeocodingService> _logger;
 
     public GeocodingService(
         HttpClient httpClient,
-        IOptions<OpenMeteoOptions> options,
-        ILogger<GeocodingService> logger)
+        IOptions<OpenMeteoOptions> options)
     {
         _httpClient = httpClient;
         _options = options.Value;
-        _logger = logger;
     }
 
     public async Task<GeocodingResult?> SearchCityAsync(string city)
@@ -42,9 +38,8 @@ public class GeocodingService : IGeocodingService
                 first.GetProperty("latitude").GetDouble(),
                 first.GetProperty("longitude").GetDouble());
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            _logger.LogError(ex, "Geocoding failed for city: {City}", city);
             return null;
         }
     }

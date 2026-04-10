@@ -18,7 +18,6 @@ public class WeatherController : ControllerBase
         _mediator = mediator;
     }
 
-    /// <summary>Fetches current weather for a city from Open-Meteo and stores the result.</summary>
     [HttpGet("current")]
     public async Task<IActionResult> GetCurrent([FromQuery] string city)
     {
@@ -31,7 +30,6 @@ public class WeatherController : ControllerBase
             : Ok(result);
     }
 
-    /// <summary>Returns stored weather history, optionally filtered by city name.</summary>
     [HttpGet("history")]
     public async Task<IActionResult> GetHistory([FromQuery] string? city = null)
     {
@@ -39,7 +37,6 @@ public class WeatherController : ControllerBase
         return Ok(history);
     }
 
-    /// <summary>Deletes a weather record by its ID.</summary>
     [HttpDelete("history/{id:int}")]
     public async Task<IActionResult> DeleteRecord(int id)
     {
@@ -47,7 +44,6 @@ public class WeatherController : ControllerBase
         return deleted ? NoContent() : NotFound(new { error = $"Record {id} not found." });
     }
 
-    /// <summary>Returns aggregated statistics across all stored weather records.</summary>
     [HttpGet("stats")]
     public async Task<IActionResult> GetStats()
     {
